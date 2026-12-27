@@ -3,7 +3,7 @@ st.set_page_config(page_title='Zippto Night Owl', layout='wide')
 
 @st.cache_data
 def load():
-    d = pd.read_parquet('orders_dash.parquet')
+    d = pd.read_parquet('data/orders_dash.parquet')
     d['band'] = pd.cut(d.hr, [-1,3,11,16,21,23], labels=['00-04 night','06-12','12-17','17-22','22-24']).astype(str)
     d['week'] = pd.to_datetime(d.week).dt.strftime('%Y-%m-%d')
     d['group'] = d.grp
@@ -24,8 +24,12 @@ def kpis(g):
     return {'Orders': len(g), 'GMV (Rs)': g.gmv.sum(), 'Net GMV (Rs)': g.gmv.sum()-g.refunded.sum(), 'AOV (Rs)': g.gmv.mean(),
             'Margin/order (Rs)': g.cm.mean(), 'Repeat rate %': 100*(cust>=2).mean(), 'On-time %': 100*g.on_time.mean()}
 k = kpis(d)
-for c, (name, v) in zip(st.columns(len(k)), k.items()):
-    c.metric(name, f'{v/1e5:,.1f} L' if 'GMV' in name else f'{v:,.0f}' if name=='Orders' else f'{v:,.1f}')
+cols = st.columns(4) + st.columns(4)
+for c, (name, v) in zip(cols, k.items()):
+    if 'GMV' in name: text = f'{v/1e7:,.2f} Cr' if v >= 1e7 else f'{v/1e5:,.1f} L'
+    elif name == 'Orders': text = f'{v:,.0f}'
+    else: text = f'{v:,.1f}'
+    c.metric(name, text)
 
 def table(by):
     return pd.DataFrame({key: kpis(g) for key, g in d.groupby(by)}).T.rename_axis(by).reset_index()
