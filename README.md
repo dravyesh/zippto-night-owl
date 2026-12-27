@@ -3,7 +3,7 @@
 Should Zippto keep its 00:00–04:00 (IST) delivery, launched on 28 September 2026? India AI Open, Round 2, Data Analyst (Build).
 
 **Live dashboard:** _add your Streamlit link here_
-**Report:** [report/Zippto_Night_Owl_report.pdf](report/Zippto_Night_Owl_report.pdf)
+**Report:** [Zippto_Night_Owl_report.pdf](Zippto_Night_Owl_report.pdf)
 
 ## Decision
 Stop free night delivery and charge the Rs 25 fee. Keep night service in Bengaluru and Mumbai (Mumbai is only at break-even). Pause or shrink it in Gurugram and Hyderabad.
