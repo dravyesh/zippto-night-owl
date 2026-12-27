@@ -25,7 +25,7 @@ def kpis(g):
             'Margin/order (Rs)': g.cm.mean(), 'Repeat rate %': 100*(cust>=2).mean(), 'On-time %': 100*g.on_time.mean()}
 k = kpis(d)
 for c, (name, v) in zip(st.columns(len(k)), k.items()):
-    c.metric(name, f'{v:,.0f}' if 'GMV' in name or name=='Orders' else f'{v:,.1f}')
+    c.metric(name, f'{v/1e5:,.1f} L' if 'GMV' in name else f'{v:,.0f}' if name=='Orders' else f'{v:,.1f}')
 
 def table(by):
     return pd.DataFrame({key: kpis(g) for key, g in d.groupby(by)}).T.rename_axis(by).reset_index()
